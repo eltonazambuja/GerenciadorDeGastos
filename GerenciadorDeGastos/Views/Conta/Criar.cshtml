@@ -1,0 +1,57 @@
+﻿@model GerenciadorDeGastos.Models.Conta
+@{
+    ViewData["Title"] = "Nova Conta";
+}
+
+<style>
+    /* Garantir que o card não fique estreito */
+    .form-card {
+        max-width: 560px; /* ajuste se quiser mais largo */
+        width: 100%;
+        margin: 0 auto;
+    }
+        /* Inputs com altura confortável e 100% da largura */
+        .form-card .form-control {
+            width: 100%;
+            min-height: 44px;
+        }
+</style>
+
+<h2 class="mb-4 text-center">Cadastrar Nova Conta</h2>
+<hr />
+
+<div class="container">
+    <div class="form-card card shadow-sm p-4">
+        <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+        <form asp-controller="Conta" asp-action="Criar" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- Nome da Conta -->
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label">Nome da Conta</label>
+                <input asp-for="Nome" type="text" class="form-control" placeholder="Ex.: Carteira, Corrente, Poupança" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+
+            <!-- Saldo Inicial -->
+            <div class="mb-4">
+                <label asp-for="Saldo" class="form-label">Saldo Inicial (R$)</label>
+                <input asp-for="Saldo" type="number" step="0.01" class="form-control" value="0.00" />
+                <span asp-validation-for="Saldo" class="text-danger"></span>
+            </div>
+
+            <!-- Botões -->
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Salvar Conta</button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

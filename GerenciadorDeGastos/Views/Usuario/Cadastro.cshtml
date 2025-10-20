@@ -1,0 +1,61 @@
+﻿@model GerenciadorDeGastos.Models.Usuario
+@{
+    ViewData["Title"] = "Cadastro";
+    Layout = "_Layout";
+}
+
+<div class="auth-container">
+    <div class="auth-header">
+        <h1>Criar Conta</h1>
+        <p>Preencha os dados abaixo para começar.</p>
+    </div>
+
+    @* Mensagem de sucesso (aparece após o redirecionamento do Controller) *@
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="alert-custom alert-success-custom">
+            @TempData["MensagemSucesso"]
+        </div>
+    }
+
+    <form asp-controller="Usuario" asp-action="Cadastro" method="post">
+
+        @* ESTE BLOCO É CRÍTICO para mostrar erros gerais e o motivo da falha *@
+        @* Ele lista TODOS os erros de validação do ModelState (Nome, Email, e a senha manual) *@
+        <div class="mb-3">
+            <div asp-validation-summary="All" class="text-danger" style="font-weight: bold;"></div>
+        </div>
+
+        <div class="form-group mb-3">
+            <input asp-for="Nome" class="form-control" placeholder="Nome Completo" required />
+            @* Mensagem de erro individual (ex: 'O nome é obrigatório.') *@
+            <span asp-validation-for="Nome" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <input asp-for="Email" class="form-control" type="email" placeholder="Seu Melhor E-mail" required />
+            @* Mensagem de erro individual (ex: 'E-mail inválido.') *@
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-4">
+            <input type="password" name="Senha" class="form-control" placeholder="Crie uma Senha" required />
+            @* Mensagem de erro individual da Senha (tratada no Controller) *@
+            <span class="text-danger">@Html.ValidationMessage("Senha")</span>
+        </div>
+
+        <div class="form-group mb-3">
+            <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+        </div>
+    </form>
+
+    <div class="text-center mt-3">
+        <a asp-controller="Usuario" asp-action="Login">Já tem uma conta? Fazer Login</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

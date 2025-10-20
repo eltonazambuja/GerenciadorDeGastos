@@ -1,0 +1,104 @@
+/* Limpeza e Centralização */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Fundo claro */
+}
+
+/* Container principal de login/cadastro */
+.auth-container {
+    width: 100%;
+    max-width: 400px; /* Largura máxima para formulário */
+    padding: 30px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border-radius: 12px;
+}
+
+/* Título e branding */
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .auth-header h1 {
+        color: #007bff; /* Azul primário */
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+/* Estilo para campos de formulário */
+.form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s;
+}
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+
+/* Estilo para botões */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+        transform: translateY(-1px);
+    }
+
+/* Links de alternância (Login/Cadastro) */
+.text-center a {
+    color: #6c757d;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+    .text-center a:hover {
+        color: #007bff;
+        text-decoration: underline;
+    }
+
+/* Mensagens de erro/sucesso (TempData) */
+.alert-custom {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.alert-danger-custom {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-success-custom {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 576px) {
+    .auth-container {
+        max-width: 95%;
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .auth-header h1 {
+        font-size: 1.5rem;
+    }
+}

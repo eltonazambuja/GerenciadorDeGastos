@@ -1,0 +1,107 @@
+﻿@model List<GerenciadorDeGastos.Models.Transacao>
+@{
+    ViewData["Title"] = ViewBag.ContaNome + " - Extrato";
+    var contaId = Model.Any() ? Model.First().ContaId : 0;
+}
+
+<style>
+
+    .dashboard-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .summary-card {
+        max-width: 700px;
+        margin: 16px auto 24px auto;
+    }
+
+    .no-break {
+        word-break: keep-all;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .accounts-list {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+    }
+</style>
+
+<h2 class="mb-4 text-center">Extrato de @ViewBag.ContaNome</h2>
+<hr />
+
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success mt-3 mx-auto" style="max-width:1100px;">
+        @TempData["MensagemSucesso"]
+    </div>
+}
+
+<div class="dashboard-wrap">
+
+    <!-- Saldo atual da conta (cartão no topo) -->
+    <div class="card bg-info text-white shadow summary-card">
+        <div class="card-body py-3">
+            <h5 class="card-title mb-1">Saldo Atual da Conta</h5>
+            <h3 class="no-break mb-0">@ViewBag.SaldoAtual.ToString("C")</h3>
+        </div>
+    </div>
+
+    <!-- Título da lista -->
+    <div style="max-width:700px;margin:0 auto;" class="mb-2">
+        <h4 class="mb-0">Histórico de Transações</h4>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning" style="max-width:700px;margin:8px auto 0 auto;">
+            Esta conta ainda não possui transações.
+        </div>
+    }
+    else
+    {
+        <!-- Lista vertical, uma transação por linha, com pequeno espaço -->
+        <div class="accounts-list">
+            @foreach (var transacao in Model)
+            {
+                var isReceita = transacao.Tipo == "Receita";
+                var valorColor = isReceita ? "text-success" : "text-danger";
+                var sinal = isReceita ? "+" : "-";
+
+                <div class="card shadow-sm">
+                    <div class="card-body py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">@transacao.Descricao</h6>
+                                <small class="text-muted">@transacao.Data.ToString("dd/MM/yyyy")</small>
+                                <div class="mt-1">
+                                    <a asp-controller="Transacao" asp-action="ExcluirTransacao" asp-route-id="@transacao.Id"
+                                       class="text-danger small">Excluir Transação</a>
+                                </div>
+                            </div>
+
+                            <strong class="@valorColor h5 mb-0 no-break">
+                                @sinal @transacao.Valor.ToString("C")
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="mt-4 text-center">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Voltar para Visão Geral</a>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

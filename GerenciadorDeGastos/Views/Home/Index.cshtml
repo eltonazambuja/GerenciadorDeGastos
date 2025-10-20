@@ -1,0 +1,112 @@
+﻿@model List<GerenciadorDeGastos.Models.Conta>
+@{
+    ViewData["Title"] = "Visão Geral";
+}
+
+<style>
+    /* Dashboard */
+    .dashboard-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 16px;
+    }
+
+    .summary-card {
+        max-width: 700px;
+        margin: 16px auto 32px auto;
+    }
+
+    .no-break {
+        word-break: keep-all;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    /* Tipografia do saldo */
+    .balance {
+        font-size: clamp(1.75rem, 3vw + 1rem, 2.75rem);
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .2px;
+        white-space: nowrap;
+        margin: .25rem 0 .5rem 0;
+    }
+
+        .balance.individual {
+            font-size: 1.8rem;
+        }
+    /* <— corrigido */
+
+    /* Lista vertical (uma por linha) */
+    .accounts-list {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem; /* pequeno espaço entre cards */
+        max-width: 700px;
+        margin: 0 auto; /* centraliza sob o card azul */
+    }
+</style>
+
+@* Mensagem sucesso *@
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success mt-3 mx-auto" style="max-width:1100px;">
+        @TempData["MensagemSucesso"]
+    </div>
+}
+
+<div class="dashboard-wrap">
+    <!-- Saldo consolidado -->
+    <div class="card bg-primary text-white shadow summary-card">
+        <div class="card-body">
+            <h5 class="card-title mb-2 no-break">Saldo Total Consolidado</h5>
+            <div class="balance">@ViewBag.SaldoTotal.ToString("C")</div>
+            <p class="mb-3">Valor total disponível em todas as contas.</p>
+            <a asp-controller="Transacao" asp-action="Criar" class="btn btn-light">+ Nova Transação</a>
+        </div>
+    </div>
+
+    <!-- Título + ação -->
+    <div class="d-flex justify-content-between align-items-center mb-3" style="max-width:700px;margin:0 auto;">
+        <h2 class="mb-0">Minhas Contas</h2>
+        <a asp-controller="Conta" asp-action="Criar" class="btn btn-sm btn-outline-primary">+ Adicionar Conta</a>
+    </div>
+
+    @* LISTA: uma por linha *@
+    @if (Model != null && Model.Any())
+    {
+        <div class="accounts-list">
+            @foreach (var conta in Model)
+            {
+                <div class="card shadow-sm">
+                    <div class="card-body py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="card-title text-success no-break mb-1">@conta.Nome</h5>
+
+                                <div class="d-flex gap-3">
+                                    <a asp-controller="Transacao" asp-action="Extrato" asp-route-id="@conta.Id" class="card-link me-3">
+                                        Ver Extrato
+                                    </a>
+
+                                    <!-- Excluir (mantido como link GET, ver observação abaixo) -->
+                                    <a asp-controller="Conta" asp-action="Excluir" asp-route-id="@conta.Id"
+                                       class="card-link text-danger p-0">Excluir</a>
+                                </div>
+                            </div>
+
+                            <div class="balance individual mb-0">@conta.Saldo.ToString("C")</div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-3" style="max-width:700px;margin:0 auto;">
+            Você ainda não cadastrou nenhuma conta. Crie sua primeira conta para começar!
+            <a asp-controller="Conta" asp-action="Criar" class="alert-link">Criar Conta Agora</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,37 @@
+﻿@model GerenciadorDeGastos.Models.Conta
+@{
+    ViewData["Title"] = $"Excluir Conta: {Model.Nome}";
+}
+
+<h2 class="mb-4">Excluir Conta: @Model.Nome</h2>
+<hr />
+
+<div class="alert alert-danger" role="alert">
+    <strong>Atenção!</strong> Você está prestes a excluir a conta **@Model.Nome**.
+    <br />
+    Essa ação é irreversível e **todas as transações** ligadas a ela serão permanentemente removidas do sistema. O saldo total consolidado será recalculado automaticamente.
+</div>
+
+<div class="card shadow-sm p-4">
+    <dl class="row">
+        <dt class="col-sm-4">Nome da Conta:</dt>
+        <dd class="col-sm-8">@Model.Nome</dd>
+
+        <dt class="col-sm-4">Saldo Atual:</dt>
+        <dd class="col-sm-8">
+            <strong class="text-danger">@Model.Saldo.ToString("C")</strong>
+        </dd>
+    </dl>
+
+    <form asp-action="Excluir">
+        <input type="hidden" asp-for="Id" />
+        <div class="mt-4 d-grid gap-2 d-md-block">
+            <button type="submit" class="btn btn-danger me-2">
+                Sim, Excluir Definitivamente
+            </button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,88 @@
+﻿@model GerenciadorDeGastos.Models.Transacao
+@{
+    ViewData["Title"] = "Nova Transação";
+}
+
+<style>
+    /* Mesmo padrão já usado: card central com largura confortável */
+    .form-card {
+        max-width: 700px; /* pode reduzir para 560px se preferir mais compacto */
+        margin: 16px auto 32px auto;
+        width: 100%;
+    }
+
+        .form-card .form-control,
+        .form-card .form-select {
+            min-height: 44px; /* altura confortável */
+        }
+</style>
+
+<h2 class="mb-4 text-center">Registrar Transação</h2>
+<hr />
+
+<div class="container">
+    <div class="form-card card shadow-sm p-4">
+
+        <form asp-controller="Transacao" asp-action="Criar" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- Sumário de validação -->
+            <div asp-validation-summary="All" class="text-danger mb-3" style="font-weight: bold;"></div>
+
+            <!-- Tipo de movimentação -->
+            <div class="mb-4">
+                <label class="form-label">Tipo de Movimentação</label>
+                <div class="btn-group d-flex" role="group">
+                    <input type="radio" class="btn-check" asp-for="Tipo" id="tipoReceita" value="Receita" autocomplete="off" checked="@(Model?.Tipo == "Receita")">
+                    <label class="btn btn-outline-success flex-fill" for="tipoReceita">Receita (Entrada)</label>
+
+                    <input type="radio" class="btn-check" asp-for="Tipo" id="tipoDespesa" value="Despesa" autocomplete="off" checked="@(Model?.Tipo == "Despesa")">
+                    <label class="btn btn-outline-danger flex-fill" for="tipoDespesa">Despesa (Saída)</label>
+                </div>
+                <span asp-validation-for="Tipo" class="text-danger"></span>
+            </div>
+
+            <!-- Descrição -->
+            <div class="mb-3">
+                <label asp-for="Descricao" class="form-label">Descrição (Ex: Salário, Aluguel, Supermercado)</label>
+                <input asp-for="Descricao" class="form-control" placeholder="O que você está registrando?" />
+                <span asp-validation-for="Descricao" class="text-danger"></span>
+            </div>
+
+            <!-- Conta -->
+            <div class="form-group mb-3">
+                <label asp-for="ContaId" class="form-label">Conta</label>
+                <select asp-for="ContaId" class="form-select" asp-items="@ViewBag.Contas">
+                    <option value="" selected disabled>-- Selecione uma Conta --</option>
+                </select>
+                <span asp-validation-for="ContaId" class="text-danger"></span>
+            </div>
+
+            <!-- Valor -->
+            <div class="mb-3">
+                <label asp-for="Valor" class="form-label">Valor (R$)</label>
+                <input asp-for="Valor" type="number" step="0.01" class="form-control" placeholder="0,00" />
+                <span asp-validation-for="Valor" class="text-danger"></span>
+            </div>
+
+            <!-- Data -->
+            <div class="mb-4">
+                <label asp-for="Data" class="form-label">Data da Transação</label>
+                <input asp-for="Data" type="date" class="form-control" />
+                <span asp-validation-for="Data" class="text-danger"></span>
+            </div>
+
+            <!-- Ações -->
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary">Registrar Transação</button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
